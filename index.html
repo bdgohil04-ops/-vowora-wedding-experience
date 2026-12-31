@@ -3,308 +3,212 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vowora | Wedding Experience</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chand ❤️ Chadni | Vowora Wedding</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap');
-
-:root {
- --bg:#f8f3e9;
- --wine:#651f35;
- --gold:#c6a15b;
- --ink:#292522;
-}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--ink);
- font-family:'DM Sans',sans-serif;
-}
-.serif{font-family:'Cormorant Garamond',serif}
-button{cursor:pointer}
-.hero{
- min-height:100vh;
- background:linear-gradient(135deg,#32121f,#651f35,#32121f);
- color:white;display:grid;place-items:center;
- text-align:center;padding:30px;
-}
-.hero h1{
- font:500 clamp(65px,12vw,120px)/.8 'Cormorant Garamond';
-}
-.hero em{color:var(--gold)}
-.gold{color:var(--gold)}
-.btn{
- background:var(--gold);color:#32121f;
- border:0;padding:15px 25px;
- letter-spacing:2px;text-transform:uppercase;
-}
-.section{padding:80px 6%;text-align:center}
-h2{font:500 55px 'Cormorant Garamond';color:var(--wine)}
-nav{
- position:sticky;top:0;background:var(--bg);
- display:flex;justify-content:center;gap:22px;
- padding:16px;z-index:5;overflow:auto
-}
-nav a{color:var(--wine);text-decoration:none;font-size:12px}
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;max-width:1100px;margin:auto
-}
-.card{
- background:#fffaf1;padding:25px;
- border:1px solid #d8c49b;
-}
-.member{
- padding:15px;background:#f0e8dc;margin:8px;
-}
-.member img{
- width:90px;height:100px;object-fit:cover;
- display:block;margin:auto
-}
-.countdown{
- background:var(--wine);color:white;padding:60px 15px
-}
-.timer{font:45px 'Cormorant Garamond';color:var(--gold)}
-.gallery img{
- width:100%;height:250px;object-fit:cover
-}
-input,textarea{
- padding:13px;width:100%;margin:7px 0;
- border:1px solid #c6a15b;background:white
-}
-footer{background:#32121f;color:white;padding:40px;text-align:center}
-#scratch{
- position:fixed;inset:0;background:#32121f;
- display:grid;place-items:center;z-index:20;
- padding:20px;color:white;text-align:center
-}
-#scratchBox{
- background:#fffaf1;color:var(--wine);
- padding:35px;width:min(450px,95%);
-}
-canvas{width:100%;height:140px;touch-action:none}
-.hidden{display:none!important}
-.admin{
- position:fixed;bottom:15px;right:15px;z-index:10;
- background:var(--wine);color:white;padding:12px;border:1px solid var(--gold)
-}
-@media(max-width:600px){
- nav{justify-content:flex-start}
- h2{font-size:42px}
-}
+body{margin:0;background:#f8f3e9;color:#292522;font-family:Georgia,serif}
+header{text-align:center;padding:35px 15px;background:#651f35;color:#fff}
+header small{color:#e5c889;letter-spacing:4px}
+h1{font-size:clamp(38px,8vw,70px);margin:15px 0}
+h2{color:#651f35;text-align:center;font-size:30px}
+p{text-align:center;line-height:1.7}
+button{background:#651f35;color:white;border:1px solid #c6a15b;padding:12px 22px;border-radius:25px;cursor:pointer}
+section{padding:45px 15px;max-width:1050px;margin:auto}
+.gold{color:#c6a15b}
+#scratchScreen{position:fixed;inset:0;background:#651f35;z-index:10;display:grid;place-items:center;padding:20px}
+.scratchCard{position:relative;width:min(92vw,420px);height:510px;background:#f8f3e9;border:5px solid #c6a15b;border-radius:22px;text-align:center;padding:35px 15px;overflow:hidden}
+.scratchCard h2{font-size:35px;margin-top:40px}
+.scratchCard p{color:#651f35}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#main{display:none}
+.couple{display:flex;justify-content:center;align-items:center;gap:25px;flex-wrap:wrap;text-align:center}
+.person img{width:170px;height:170px;object-fit:cover;border-radius:50%;border:5px solid #c6a15b;padding:4px}
+.person h3{color:#651f35;font-size:25px}
+.heart{font-size:40px;color:#a33c53}
+.familyGrid{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:25px}
+.family{text-align:center;width:125px}
+.family img{width:105px;height:105px;object-fit:cover;border-radius:50%;border:3px solid #c6a15b}
+.family b{display:block;color:#651f35;margin-top:8px}
+.family small{color:#75665d}
+.photoGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.photoGrid img{width:100%;height:260px;object-fit:cover;border-radius:15px}
+.event{background:white;border:1px solid #e5d5b8;border-radius:15px;padding:20px;margin:12px 0;text-align:center}
+#countdown{font-size:26px;text-align:center;color:#651f35;font-weight:bold}
+footer{background:#651f35;color:white;text-align:center;padding:30px}
+#admin{position:fixed;right:12px;bottom:12px;z-index:5}
 </style>
 </head>
 <body>
 
-<div id="scratch">
- <div id="scratchBox">
-  <p class="gold">YOU ARE INVITED</p>
-  <h2 class="serif">A little magic awaits</h2>
-  <p>Scratch to reveal our wedding invitation</p>
-  <canvas id="canvas"></canvas>
-  <button class="btn" onclick="enter()">OPEN INVITATION</button>
+<div id="scratchScreen">
+ <div class="scratchCard">
+  <small class="gold">VOWORA PRESENTS</small>
+  <h2>Chand <span class="gold">&</span> Chadni</h2>
+  <p>Two Hearts, One Beautiful Journey</p>
+  <p><b>14 JANUARY 2027</b></p>
+  <p class="gold">Scratch here to reveal your invitation</p>
+  <canvas id="scratchCanvas"></canvas>
  </div>
 </div>
 
-<header class="hero" id="home">
- <div>
-  <p class="gold">TOGETHER WITH OUR FAMILIES</p>
-  <h1 id="couple">Aarav<br><em>&</em><br>Aadhya</h1>
-  <p id="dateText">12 February 2027 | Vadodara</p>
-  <p>Two hearts, two families, one beautiful beginning.</p>
-  <a href="#families"><button class="btn">DISCOVER OUR STORY</button></a>
- </div>
+<div id="main">
+<header>
+ <small>YOU ARE CORDIALLY INVITED</small>
+ <h1>Chand <span class="gold">♥</span> Chadni</h1>
+ <p style="color:white">A celebration of love, family and forever</p>
+ <p style="color:#e5c889">14 January 2027 | Vadodara, Gujarat</p>
 </header>
 
-<nav>
- <a href="#coupleSection">COUPLE</a>
- <a href="#families">FAMILIES</a>
- <a href="#events">EVENTS</a>
- <a href="#gallery">GALLERY</a>
- <a href="#rsvp">RSVP</a>
-</nav>
-
-<section class="section" id="coupleSection">
- <p class="gold">TWO HEARTS, ONE JOURNEY</p>
- <h2>Meet The Couple</h2>
- <div class="cards">
-  <div class="card">
-   <div class="serif" style="font-size:60px">A</div>
-   <h2 id="groomName">Aarav Patel</h2>
-   <p>The Groom</p>
+<section>
+ <h2>Two Souls, One Journey</h2>
+ <div class="couple">
+  <div class="person">
+   <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500" alt="Groom demo photo">
+   <h3>Chand</h3><p>The Groom</p>
   </div>
-  <div class="card">
-   <div class="serif" style="font-size:60px">A</div>
-   <h2 id="brideName">Aadhya Shah</h2>
-   <p>The Bride</p>
+  <div class="heart">♥</div>
+  <div class="person">
+   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500" alt="Bride demo photo">
+   <h3>Chadni</h3><p>The Bride</p>
   </div>
  </div>
 </section>
 
-<section class="section" id="families">
- <p class="gold">THE ROOTS OF OUR STORY</p>
+<section>
  <h2>Our Families</h2>
- <div class="cards" id="familyCards"></div>
-</section>
-
-<section class="countdown">
- <p>THE CELEBRATION BEGINS IN</p>
- <h2 style="color:white">Counting Down To Forever</h2>
- <div class="timer" id="timer"></div>
-</section>
-
-<section class="section" id="events">
- <p class="gold">SAVE THE MOMENTS</p>
- <h2>Wedding Celebrations</h2>
- <div class="cards" id="eventCards"></div>
-</section>
-
-<section class="section" id="gallery">
- <p class="gold">MOMENTS TO REMEMBER</p>
- <h2>Our Gallery</h2>
- <div class="cards gallery" id="galleryCards"></div>
-</section>
-
-<section class="section" id="rsvp">
- <p class="gold">YOUR PRESENCE IS OUR PRESENT</p>
- <h2>Kindly Reply</h2>
- <div style="max-width:450px;margin:auto">
-  <input id="guest" placeholder="Your full name">
-  <input id="phone" placeholder="Phone number">
-  <button class="btn" onclick="sendRSVP()">SEND RSVP ON WHATSAPP</button>
+ <p>Two families, joining together in a beautiful celebration.</p>
+ <h3 style="text-align:center;color:#651f35">Chand's Family</h3>
+ <div class="familyGrid">
+  <div class="family"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300"><b>Family Member</b><small>Father</small></div>
+  <div class="family"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300"><b>Family Member</b><small>Mother</small></div>
+  <div class="family"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300"><b>Family Member</b><small>Brother</small></div>
  </div>
+ <h3 style="text-align:center;color:#651f35;margin-top:35px">Chadni's Family</h3>
+ <div class="familyGrid">
+  <div class="family"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300"><b>Family Member</b><small>Father</small></div>
+  <div class="family"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300"><b>Family Member</b><small>Mother</small></div>
+  <div class="family"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300"><b>Family Member</b><small>Sister</small></div>
+ </div>
+</section>
+
+<section>
+ <h2 id="modeTitle">The Big Day Is Coming!</h2>
+ <p id="modeMessage">We can't wait to celebrate with you.</p>
+ <div id="countdown"></div>
+</section>
+
+<section>
+ <h2>Wedding Celebrations</h2>
+ <div class="event"><h3>🌼 Haldi Ceremony</h3><p>Date and time to be announced</p></div>
+ <div class="event"><h3>🎶 Mehndi & Sangeet</h3><p>Date and time to be announced</p></div>
+ <div class="event"><h3>💍 Wedding Ceremony</h3><p>14 January 2027 | Venue details to be announced</p></div>
+</section>
+
+<section>
+ <h2>Wedding Moments</h2>
+ <div class="photoGrid">
+  <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700" alt="Wedding decoration">
+  <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700" alt="Wedding celebration">
+  <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=700" alt="Wedding flowers">
+ </div>
+</section>
+
+<section style="text-align:center">
+ <h2>Join Our Celebration</h2>
+ <p>Your presence will make our day more special.</p>
+ <button onclick="window.open('https://wa.me/?text=I%20will%20join%20Chand%20and%20Chadni%20wedding!')">RSVP on WhatsApp</button>
 </section>
 
 <footer>
- <h2 style="color:var(--gold)">VOWORA</h2>
- <p>Made with love. Remembered forever.</p>
+ <h2 style="color:#e5c889">Chand ♥ Chadni</h2>
+ <p style="color:white">Made with love by VOWORA</p>
 </footer>
+</div>
 
-<button class="admin" onclick="adminEdit()">EDIT WEDDING</button>
+<button id="admin" onclick="adminEdit()">Family Admin</button>
 
 <script>
-const wedding={
- groom:"Aarav Patel",
- bride:"Aadhya Shah",
- date:"2027-02-12T18:00:00+05:30",
- venue:"Vadodara, Gujarat",
- whatsapp:"919876543210",
- families:[
-  {title:"Groom's Family",members:[
-   ["Rajesh Patel","Father"],
-   ["Meena Patel","Mother"],
-   ["Kishor Patel","Grandfather"],
-   ["Kokila Patel","Grandmother"]
-  ]},
-  {title:"Bride's Family",members:[
-   ["Sanjay Shah","Father"],
-   ["Nita Shah","Mother"],
-   ["Mahendra Shah","Grandfather"],
-   ["Usha Shah","Grandmother"]
-  ]}
- ],
- events:[
-  ["Mehndi","10 February 2027","4:00 PM"],
-  ["Haldi","11 February 2027","10:00 AM"],
-  ["Wedding Ceremony","12 February 2027","6:00 PM"],
-  ["Reception","13 February 2027","7:00 PM"]
- ],
- gallery:[
-  "https://images.unsplash.com/photo-1519741497674-611481863552?w=700",
-  "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700",
-  "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700"
- ]
-};
-
-function render(){
- document.getElementById("couple").innerHTML=
- `${wedding.groom.split(" ")[0]}<br><em>&</em><br>${wedding.bride.split(" ")[0]}`;
- document.getElementById("groomName").textContent=wedding.groom;
- document.getElementById("brideName").textContent=wedding.bride;
- document.getElementById("dateText").textContent=
- new Date(wedding.date).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+" | "+wedding.venue;
-
- document.getElementById("familyCards").innerHTML=
- wedding.families.map(f=>`
- <div class="card">
- <h2>${f.title}</h2>
- ${f.members.map(m=>`<div class="member">
- <div class="serif" style="font-size:30px">${m[0][0]}</div>
- <b>${m[0]}</b><p>${m[1]}</p>
- </div>`).join("")}
- </div>`).join("");
-
- document.getElementById("eventCards").innerHTML=
- wedding.events.map(e=>`
- <div class="card">
- <p class="gold">✦ CELEBRATION</p>
- <h2>${e[0]}</h2><p>${e[1]}</p><p>${e[2]}</p>
- </div>`).join("");
-
- document.getElementById("galleryCards").innerHTML=
- wedding.gallery.map(url=>`<img src="${url}" alt="Wedding photo">`).join("");
-}
-render();
-
-function updateTimer(){
- const diff=new Date(wedding.date)-Date.now();
- if(diff<=0){
- document.getElementById("timer").textContent="Today We Celebrate Love ♡";
- return;
- }
- const days=Math.floor(diff/86400000);
- const hours=Math.floor(diff/3600000)%24;
- const minutes=Math.floor(diff/60000)%60;
- const seconds=Math.floor(diff/1000)%60;
- document.getElementById("timer").textContent=
- `${days} Days : ${hours} Hours : ${minutes} Minutes : ${seconds} Seconds`;
-}
-setInterval(updateTimer,1000);updateTimer();
-
-function enter(){
- document.getElementById("scratch").classList.add("hidden");
-}
-function sendRSVP(){
- const name=document.getElementById("guest").value;
- const phone=document.getElementById("phone").value;
- if(!name){alert("Please enter your name");return}
- const msg=`Wedding RSVP: ${name}, Phone: ${phone}`;
- window.open(`https://wa.me/${wedding.whatsapp}?text=${encodeURIComponent(msg)}`);
-}
-function adminEdit(){
- const pin=prompt("Enter admin PIN (demo: 1234)");
- if(pin!=="1234"){alert("Incorrect PIN");return}
- const groom=prompt("Groom name",wedding.groom);
- const bride=prompt("Bride name",wedding.bride);
- if(groom)wedding.groom=groom;
- if(bride)wedding.bride=bride;
- render();
- alert("Updated in this browser. For all visitors, update the wedding object in GitHub code.");
-}
-
-// Scratch interaction
-const canvas=document.getElementById("canvas");
+// Scratch card interaction
+const canvas=document.getElementById("scratchCanvas");
 const ctx=canvas.getContext("2d");
-function setup(){
- const r=canvas.getBoundingClientRect();
- const d=window.devicePixelRatio||1;
- canvas.width=r.width*d;canvas.height=140*d;
- ctx.scale(d,d);
- ctx.fillStyle="#c6a15b";ctx.fillRect(0,0,r.width,140);
- ctx.fillStyle="#32121f";ctx.font="15px sans-serif";
- ctx.textAlign="center";ctx.fillText("SCRATCH HERE",r.width/2,75);
+let scratching=false, erased=0, opened=false;
+function setupCanvas(){
+ canvas.width=canvas.offsetWidth*devicePixelRatio;
+ canvas.height=canvas.offsetHeight*devicePixelRatio;
+ ctx.scale(devicePixelRatio,devicePixelRatio);
+ ctx.fillStyle="#c6a15b";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#651f35";
+ ctx.font="bold 22px Georgia";
+ ctx.textAlign="center";
+ ctx.fillText("VOWORA • SCRATCH TO OPEN",canvas.width/devicePixelRatio/2,canvas.height/devicePixelRatio/2);
  ctx.globalCompositeOperation="destination-out";
 }
-setup();
-let drawing=false;
-canvas.onpointerdown=()=>drawing=true;
-canvas.onpointerup=()=>drawing=false;
-canvas.onpointermove=e=>{
- if(!drawing)return;
+setupCanvas();
+function scratch(e){
+ if(opened)return;
  const r=canvas.getBoundingClientRect();
- ctx.beginPath();
- ctx.arc(e.clientX-r.left,e.clientY-r.top,20,0,Math.PI*2);
- ctx.fill();
-};
+ const x=(e.clientX-r.left),y=(e.clientY-r.top);
+ ctx.beginPath();ctx.arc(x,y,25,0,Math.PI*2);ctx.fill();
+ erased++;
+ if(erased>35){
+  opened=true;
+  document.getElementById("scratchScreen").style.transition="opacity 1s";
+  document.getElementById("scratchScreen").style.opacity="0";
+  setTimeout(()=>{
+   document.getElementById("scratchScreen").style.display="none";
+   document.getElementById("main").style.display="block";
+  },1000);
+ }
+}
+canvas.addEventListener("pointerdown",e=>{scratching=true;scratch(e)});
+canvas.addEventListener("pointermove",e=>{if(scratching)scratch(e)});
+window.addEventListener("pointerup",()=>scratching=false);
+
+// Wedding date modes
+const weddingDate=new Date("2027-01-14T00:00:00+05:30");
+function updateWeddingMode(){
+ const now=new Date();
+ const diff=weddingDate-now;
+ const title=document.getElementById("modeTitle");
+ const msg=document.getElementById("modeMessage");
+ const count=document.getElementById("countdown");
+ if(diff>0){
+  title.textContent="The Big Day Is Coming!";
+  msg.textContent="We can't wait to celebrate with you.";
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor(diff%86400000/3600000);
+  const mins=Math.floor(diff%3600000/60000);
+  const secs=Math.floor(diff%60000/1000);
+  count.textContent=`${days} Days ${hours} Hours ${mins} Minutes ${secs} Seconds`;
+ }else if(now.toDateString()===weddingDate.toDateString()){
+  title.textContent="Today We Celebrate Love!";
+  msg.textContent="Welcome to Chand & Chadni's Wedding Day!";
+  count.textContent="♥ Happy Wedding Day ♥";
+ }else{
+  title.textContent="Our Beautiful Memories";
+  msg.textContent="Thank you for being part of our special day.";
+  count.textContent="Forever begins here ♥";
+ }
+}
+updateWeddingMode();
+setInterval(updateWeddingMode,1000);
+
+// Demo admin: changes are saved only in this browser
+function adminEdit(){
+ const pin=prompt("Enter Admin PIN");
+ if(pin!=="1234"){alert("Incorrect PIN");return}
+ const groom=prompt("Groom name","Chand");
+ const bride=prompt("Bride name","Chadni");
+ if(groom && bride){
+  document.querySelector("header h1").innerHTML=
+   `${groom} <span class="gold">♥</span> ${bride}`;
+  document.querySelectorAll(".person h3")[0].textContent=groom;
+  document.querySelectorAll(".person h3")[1].textContent=bride;
+  alert("Names updated in this browser. For all guests, update the website code on GitHub.");
+ }
+}
 </script>
 </body>
 </html>
